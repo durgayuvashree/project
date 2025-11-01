@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Durga’s Calculator</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #6a5acd, #836fff);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+
+  .result-box {
+    background-color: white;
+    color: #6a5acd;
+    padding: 30px 60px;
+    border-radius: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+  }
+
+  .result-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    background-color: #f4f4ff;
+  }
+
+  footer {
+    position: absolute;
+    bottom: 15px;
+    font-size: 14px;
+    color: #e6e6fa;
+  }
+</style>
+</head>
+<body>
+
+<h1>Simple Calculator</h1>
+<div class="result-box" id="output">Calculating...</div>
+
+
+
+<script>
+const operator = prompt('Enter operator (either +, -, *, /, %):');
+const number1 = parseFloat(prompt('Enter First Number:'));
+const number2 = parseFloat(prompt('Enter Second Number:'));
+let result;
+
+if (operator == '+') {
+  result = number1 + number2;
+}
+else if (operator == '-') {
+  result = number1 - number2;
+}
+else if (operator == '*') {
+  result = number1 * number2;
+}
+else if (operator == '/') {
+  result = number1 / number2;
+}
+else if (operator == '%') {
+  result = number1 % number2;
+}
+else {
+  result = "Invalid Operator!";
+}
+
+document.getElementById("output").innerHTML = "Result = " + result;
+</script>
+
+</body>
+</html>
